@@ -1,0 +1,23 @@
+mRNA-VIP Module 1 — Synthetic ML Risk Classifier Evaluation
+Scope: Synthetic-data educational benchmark only (500 synthetic records). Metrics do not represent real-world clinical performance or medical validity.
+
+5-Fold Stratified Cross-Validation Results (Training Set Only, n=400):
+  - logistic_regression_ordinal: F1=0.7200 (+/- 0.0646), ROC-AUC=0.8232, Prec=0.7381, Rec=0.7087, Acc=0.7350
+  - logistic_regression_onehot [SELECTED]: F1=0.7274 (+/- 0.0542), ROC-AUC=0.8223, Prec=0.7491, Rec=0.7138, Acc=0.7425
+  - random_forest_ordinal: F1=0.6597 (+/- 0.0339), ROC-AUC=0.7395, Prec=0.6671, Rec=0.6529, Acc=0.6700
+  - random_forest_onehot: F1=0.6712 (+/- 0.0121), ROC-AUC=0.7312, Prec=0.6725, Rec=0.6731, Acc=0.6775
+
+Single-Pass Held-Out Test Evaluation (n=100) — Selected: logistic_regression_onehot
+              precision    recall  f1-score   support
+
+           0     0.7091    0.7647    0.7358        51
+           1     0.7333    0.6735    0.7021        49
+
+    accuracy                         0.7200       100
+   macro avg     0.7212    0.7191    0.7190       100
+weighted avg     0.7210    0.7200    0.7193       100
+
+Test ROC-AUC: 0.7679
+Confusion Matrix:
+[[39 12]
+ [16 33]]
